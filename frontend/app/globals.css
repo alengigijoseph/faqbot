@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: #f4efe7;
+  --color-surface: rgba(255, 251, 245, 0.84);
+  --color-surface-strong: #fffdf8;
+  --color-border: rgba(35, 27, 18, 0.1);
+  --color-ink: #1f1a17;
+  --color-muted: #63584f;
+  --color-accent: #0f766e;
+  --color-accent-strong: #115e59;
+  --color-accent-soft: rgba(15, 118, 110, 0.12);
+  --color-highlight: #d97706;
+  --shadow-panel: 0 24px 60px rgba(54, 38, 24, 0.12);
+  --shadow-soft: 0 16px 32px rgba(54, 38, 24, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(217, 119, 6, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 24%),
+    linear-gradient(180deg, #fbf7f1 0%, #f4efe7 48%, #efe8dc 100%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), sans-serif;
+}
+
+::selection {
+  background: rgba(15, 118, 110, 0.18);
+}
+
+@layer utilities {
+  .glass-panel {
+    background: var(--color-surface);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .soft-panel {
+    background: var(--color-surface-strong);
+    border: 1px solid rgba(35, 27, 18, 0.08);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
